@@ -17,9 +17,14 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
  let cleanup=()=>{}
  function open(title,artist,id){
   cleanup();audio.pause()
-  const video=make('div','','stage-video'),playerBox=make('div','','song-player'),frame=make('div','')
+  const video=make('div','','stage-video'),playerBox=make('div','','song-player'),frame=make('iframe','')
   const deck=make('div','','stage-deck'),status=make('p','Cargando YouTube…','stage-note')
   const official=link('Abrir en YouTube ↗','https://www.youtube.com/watch?v='+id)
+  const params=new URLSearchParams({enablejsapi:1,playsinline:1,fs:0,origin:location.origin})
+  frame.src='https://www.youtube.com/embed/'+id+'?'+params
+  frame.title=title+' · '+artist
+  frame.referrerPolicy='strict-origin-when-cross-origin'
+  frame.allow='encrypted-media; picture-in-picture'
   status.setAttribute('role','status')
   let player,timer,active=true,failed=false
   const lyrics=createLyrics({make,button,api,parse,readText,title,artist,player:()=>player,active:()=>active,canPlay:()=>!failed})
@@ -35,20 +40,26 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   const back=button('Volver a canciones',()=>dialog.close())
   cleanup=dispose;dialog.addEventListener('close',onClose,{once:true})
   playerBox.append(frame);video.append(playerBox,status,official)
+  if(id==='rYEDA3JcQqw')video.append(button('Usar audio oficial',()=>open(title,artist,'3XcxRQ4aKsc'),'stage-alternate'))
+  if(id==='3XcxRQ4aKsc')video.append(button('Volver al videoclip',()=>open(title,artist,'rYEDA3JcQqw'),'stage-alternate'))
   deck.append(video,lyrics.box)
   dialog.classList.add('karaoke-stage')
   modal(title+' · '+artist,deck,back)
   loadPlayer().then(YT=>{
    if(!active||!frame.isConnected)return
-   player=new YT.Player(frame,{width:'100%',height:'100%',videoId:id,
-    playerVars:{playsinline:1,fs:0,origin:location.origin},
+   player=new YT.Player(frame,{
     events:{
      onReady:()=>{if(!active)return;status.textContent='';timer=setInterval(lyrics.render,125)},
      onStateChange:()=>{if(active&&!failed)lyrics.render()},
      onError:unavailable,
     },
    })
-  }).catch(unavailable)
+  }).catch(()=>{
+   if(!active)return
+   failed=true
+   status.textContent='El video sigue disponible; la sincronización de YouTube no se conectó.'
+   lyrics.unavailable()
+  })
  }
  for(const track of favorites.querySelectorAll('a'))track.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return

@@ -67,3 +67,4 @@ body:fullscreen .favorites{display:none}
  .stage-deck{grid-template-columns:1fr;gap:6px}
  .stage-words{padding:8px}
 }
+.stage-alternate{margin-inline-start:8px;padding:5px 8px;font-size:.74rem}
