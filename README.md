@@ -4,7 +4,13 @@ Karaoke gratuito para Windows con interfaz en español, letras sincronizadas y c
 
 **[Descargar Brisa para Windows en ZIP](https://github.com/YvnPretty/SONDTRACK/archive/refs/heads/main.zip)** · [Guía completa](LEEME.txt)
 
-## Cómo abrirlo
+## Abrir en el navegador
+
+**[Abrir Brisa en GitHub Pages](https://yvnpretty.github.io/SONDTRACK/)**
+
+La edición web abre la demo, reproduce tus archivos, sincroniza la letra y mezcla una pista vocal que tú importes. La biblioteca se guarda en el navegador. Las búsquedas en línea dependen de los catálogos externos. La generación de la guía hablada con voz del sistema requiere la edición de Windows.
+
+## Cómo abrirlo en Windows
 
 1. Descarga el ZIP y elige **Extraer todo** en el Explorador de Windows.
 2. Abre la carpeta extraída y haz doble clic en **Abrir Karaoke.cmd**.
@@ -12,7 +18,7 @@ Karaoke gratuito para Windows con interfaz en español, letras sincronizadas y c
 
 Probado con Python 3.13 y Microsoft Edge en Windows. El lanzador necesita que el comando `python` esté disponible. Solo usa la biblioteca estándar de Python. Para diagnosticar problemas puedes ejecutar `python -B karaoke.py` desde la carpeta del proyecto.
 
-Brisa usa un servidor local de Python y abre el reproductor en el navegador. Abrir `index.html` directamente o servirlo desde GitHub Pages no inicia ese servidor.
+Brisa usa un servidor local de Python y abre el reproductor en el navegador. No abras `index.html` directamente desde el Explorador; usa el lanzador de Windows o el enlace de GitHub Pages.
 
 ## Practicar
 

@@ -1,10 +1,16 @@
 const $=s=>document.querySelector(s), audio=$('audio'), dialog=$('dialog'), pane=$('#body')
-let songs=[], current, cues=[], shift=0, lastLine, timer
+let songs=[], current, cues=[], shift=0, lastLine, timer, mediaRequest=0
+const webMode=!['127.0.0.1','localhost','[::1]'].includes(location.hostname)
+const web=webMode?import('./web.js'):null
+async function media(s,voice=false){
+ return webMode?(await web).source(s,voice):(voice?'voice/':s.online?'listen/':'audio/')+s.id
+}
 function notify(msg){
  clearTimeout(timer); $('#notice').textContent=msg
  timer=setTimeout(()=>$('#notice').textContent='',4800)
 }
 async function api(route,body){
+ if(webMode)return (await web).request(route,body)
  let r
  try{
   r=await fetch(route,body?{method:'POST',body:body instanceof File?body:JSON.stringify(body)}:{})
@@ -19,6 +25,7 @@ async function api(route,body){
  return data
 }
 async function connected(){
+ if(webMode)return true
  try{const r=await fetch('ping',{cache:'no-store',signal:AbortSignal.timeout(5000)});return r.ok&&await r.json()===true}
  catch{return false}
 }
@@ -102,9 +109,16 @@ function library(){
  if(!list.length)nav.append(button('Buscar en línea',()=>discover($('#filter').value)))
 }
 $('#filter').oninput=library
-function select(s,start=false){
+async function select(s,start=false){
+ const ticket=++mediaRequest
+ if(webMode){
+  audio.pause()
+  const src=await media(s)
+  if(ticket!==mediaRequest)return
+  audio.src=src
+ }else audio.src=(s.online?'listen/':'audio/')+s.id
  s.manualTiming=false
- current=s;shift=0;audio.src=(s.online?'listen/':'audio/')+s.id
+ current=s;shift=0
  $('#source').hidden=!s.online
  if(s.online)$('#source').href=s.page
  $('#title').textContent=s.name;$('#artist').textContent=s.online?credit(s)+' · Voz sin confirmar':s.artist||s.ext.toUpperCase()
@@ -139,7 +153,7 @@ function volume(){
 }
 $('#vol').oninput=()=>{audio.muted=false;volume()}
 $('#mute').onclick=()=>{audio.muted=!audio.muted;volume()};volume()
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.body.requestFullscreen()
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.body.requestFullscreen?.()
 document.onkeydown=e=>{
  if(dialog.open||e.target.matches('input,textarea')||e.ctrlKey||e.altKey)return
  if(e.code==='Space'){e.preventDefault();$('#play').click()}
@@ -153,7 +167,7 @@ function modal(title,...items){
 $('#close').onclick=()=>dialog.close()
 $('#remove').onclick=()=>modal('Quitar de la biblioteca',make('p','Se eliminarán la copia local de «'+current.name+'» y su letra. El archivo original se conserva.'),
  button('Quitar copia',async()=>{
-  const s=current;select(demoSong());dialog.close()
+  const s=current;await select(demoSong());dialog.close()
   await api('remove',{id:s.id});songs=songs.filter(x=>x!==s);library()
  }))
 function demoSong(){return songs.find(x=>x.id==='demo')}
@@ -347,7 +361,7 @@ $('#discover').onclick=()=>discover($('#filter').value)
 $('#filter').onkeydown=e=>{if(e.key==='Enter')discover(e.target.value)}
 $('#help').onclick=()=>modal('Guía rápida',
  make('p','Para oír al cantante, importa la canción completa o vincula una pista vocal a la instrumental con «Añadir voz». «Ir a la voz» salta a la primera frase del LRC.'),
- make('p','1. Importa audio junto a un LRC o TXT del mismo nombre. Se guardan copias locales.'),
+ make('p','1. Importa audio junto a un LRC o TXT del mismo nombre. Se guardan copias locales.'+(webMode?' En la edición web se guardan en este navegador.':'')+''),
  make('p','2. Pulsa «Letra» en tu pista para buscar, pegar o reemplazar la letra. El texto sin tiempos se desplaza a mano.'),
  make('p','3. Usa − o + para adelantar o retrasar la letra. Espacio pausa, las flechas saltan 5 segundos y F amplía la pantalla.'),
  make('p','Para buscar grabaciones libres, comprueba la licencia y los créditos de cada archivo.'),
@@ -367,7 +381,7 @@ function sky(){
 new ResizeObserver(sky).observe($('article'))
 async function init(){
  songs=await api('library')
- select(songs.find(x=>x.id!=='demo')||demoSong())
+ await select(songs.find(x=>x.id!=='demo')||demoSong())
  const params=new URLSearchParams(location.hash.slice(1)),query=params.get('buscar')
  if(query&&params.has('pista')){
   const tracks=await api('discover',{q:query})
@@ -380,4 +394,4 @@ async function init(){
  }
  if(query){discover(query);$('form').requestSubmit()}
 }
-init()
+init().catch(err=>notify(err.message||'No se pudo iniciar Brisa.'))

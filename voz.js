@@ -2,10 +2,15 @@ const vocal=document.querySelector('#vocal')
 let previousLevel=100
 function displayName(s){return s.vocal?s.name.replace(/\s*\(instrumental\)$/i,''):s.name}
 function firstLine(){return cues.find(c=>/[a-záéíóúñ0-9]/i.test(c[1]))?.[0]}
+let voiceTicket=0
 function voiceUI(){
+ const ticket=++voiceTicket
  vocal.pause()
  vocal.removeAttribute('src')
- if(current.vocal)vocal.src='voice/'+current.id
+ if(current.vocal){
+  if(webMode)media(current,true).then(src=>{if(ticket===voiceTicket){vocal.src=src;vocal.load()}}).catch(err=>notify(err.message))
+  else vocal.src='voice/'+current.id
+ }
  vocal.load()
  $('#mixer').hidden=!current.vocal&&!current.mixedFrom
  for(const id of ['#vToggle','#level','#vPct'])$(id).hidden=!current.vocal
@@ -46,8 +51,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#voiceMenu').onclick=()=>{
   if(!current.vocal)return modal('Añadir voz',make('p','Elige una grabación de la voz aislada, como vocals.opus, que empiece en el mismo punto que la instrumental.'),
    button('Elegir pista vocal',()=>$('#voiceFile').click(),'primary'),
-   make('p','Para practicar la pronunciación, Windows puede leer en inglés las frases de tu LRC guardado. Se creará una copia con música y voz sintética hablada.'),
-   button('Crear guía hablada en inglés',()=>createGuide(current)),
+   ...(webMode?[link('Guía hablada: descargar edición Windows ↗','https://github.com/YvnPretty/SONDTRACK/archive/refs/heads/main.zip')]:[make('p','Para practicar la pronunciación, Windows puede leer en inglés las frases de tu LRC guardado. Se creará una copia con música y voz sintética hablada.'),
+   button('Crear guía hablada en inglés',()=>createGuide(current))]),
    make('p','Si tienes la canción completa con voz y música, usa «Importar audio».'))
   modal('Voz de la canción',make('p','Usa el control «Con voz» para alternar entre la mezcla y la instrumental. El volumen de voz se ajusta por separado.'),
    button('Desvincular voz…',()=>modal('Desvincular voz',make('p','Se eliminará solo la copia de la voz en Brisa. Se conservarán la instrumental y la letra.'),
