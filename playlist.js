@@ -39,9 +39,10 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   }
   const back=button('Volver a canciones',()=>dialog.close())
   cleanup=dispose;dialog.addEventListener('close',onClose,{once:true})
-  playerBox.append(frame);video.append(playerBox,status,official)
-  if(id==='rYEDA3JcQqw')video.append(button('Usar audio oficial',()=>open(title,artist,'3XcxRQ4aKsc'),'stage-alternate'))
-  if(id==='3XcxRQ4aKsc')video.append(button('Volver al videoclip',()=>open(title,artist,'rYEDA3JcQqw'),'stage-alternate'))
+  playerBox.append(frame);const sources=make('div','','stage-sources')
+  sources.append(official);video.append(playerBox,status,sources)
+  if(id==='rYEDA3JcQqw')sources.append(button('Usar audio oficial',()=>open(title,artist,'3XcxRQ4aKsc'),'stage-alternate'))
+  if(id==='3XcxRQ4aKsc')sources.append(button('Volver al videoclip',()=>open(title,artist,'rYEDA3JcQqw'),'stage-alternate'))
   deck.append(video,lyrics.box)
   dialog.classList.add('karaoke-stage')
   modal(title+' · '+artist,deck,back)

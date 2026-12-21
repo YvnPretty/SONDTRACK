@@ -395,6 +395,6 @@ async function init(){
  }
  if(query){discover(query);$('form').requestSubmit()}
 }
-if(webMode)import('./playlist.js?v=video-adele').then(({install})=>install({make,button,link,modal,dialog,audio,api,parse,readText}))
+if(webMode)import('./playlist.js?v=brisa-cel').then(({install})=>install({make,button,link,modal,dialog,audio,api,parse,readText}))
  .catch(()=>notify('Mis canciones no se pudo cargar.'))
 init().catch(err=>notify(err.message||'No se pudo iniciar Brisa.'))
