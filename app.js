@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), audio=$('audio'), dialog=$('dialog'), pane=$('#body')
 let songs=[], current, cues=[], shift=0, lastLine, timer, mediaRequest=0
 const webMode=!['127.0.0.1','localhost','[::1]'].includes(location.hostname)
-const web=webMode?import('./web.js'):null
+const web=webMode?import('./web.js?v=letra-oficial'):null
 if(!webMode)$('#canciones').hidden=true
 async function media(s,voice=false){
  return webMode?(await web).source(s,voice):(voice?'voice/':s.online?'listen/':'audio/')+s.id
@@ -395,6 +395,6 @@ async function init(){
  }
  if(query){discover(query);$('form').requestSubmit()}
 }
-if(webMode)import('./playlist.js?v=brisa-cel').then(({install})=>install({make,button,link,modal,dialog,audio,api,parse,readText}))
+if(webMode)import('./playlist.js?v=letra-oficial').then(({install})=>install({make,button,link,modal,dialog,audio,api,parse,readText}))
  .catch(()=>notify('Mis canciones no se pudo cargar.'))
 init().catch(err=>notify(err.message||'No se pudo iniciar Brisa.'))

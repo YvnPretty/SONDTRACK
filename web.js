@@ -63,6 +63,11 @@ export async function request(route,body){
     seconds:x.duration,lyrics:'',page:'https://audius.co/'+String(x.permalink).replace(/^\/+/, '')}))
    .sort((a,b)=>Number(b.verified)-Number(a.verified))
  }
+ if(path==='lyrics-track'){
+  if(!['1213','14348'].includes(String(body.id)))throw Error('Letra no disponible.')
+  const x=await json('https://lrclib.net/api/get/'+body.id)
+  return {name:x.trackName,artist:x.artistName,seconds:x.duration,lyrics:x.syncedLyrics||''}
+ }
  if(path==='lyrics'){
   const rows=await json('https://lrclib.net/api/search?'+new URLSearchParams({q:body.q}))
   return rows.filter(x=>x.syncedLyrics||x.plainLyrics).map(x=>({name:x.trackName,artist:x.artistName,

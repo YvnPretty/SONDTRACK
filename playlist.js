@@ -1,4 +1,8 @@
-import {createLyrics} from './stage-lyrics.js?v=karaoke'
+import {createLyrics} from './stage-lyrics.js?v=letra-oficial'
+const releases=[
+ {video:'rYEDA3JcQqw',audio:'3XcxRQ4aKsc',lyric:1213},
+ {video:'kXYiU_JCYtU',audio:'5qZQEq_C3vc',lyric:14348},
+]
 let youtube
 function loadPlayer(){
  if(window.YT?.Player)return Promise.resolve(window.YT)
@@ -27,7 +31,8 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   frame.allow='encrypted-media; picture-in-picture'
   status.setAttribute('role','status')
   let player,timer,active=true,failed=false
-  const lyrics=createLyrics({make,button,api,parse,readText,title,artist,player:()=>player,active:()=>active,canPlay:()=>!failed})
+  const release=releases.find(x=>x.video===id||x.audio===id)
+  const lyrics=createLyrics({make,button,api,parse,readText,title,artist,lyricId:release?.lyric,videoVersion:id===release?.video,player:()=>player,active:()=>active,canPlay:()=>!failed})
   const dispose=()=>{
    active=false;clearInterval(timer);player?.destroy()
    dialog.removeEventListener('close',onClose)
@@ -41,8 +46,8 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   cleanup=dispose;dialog.addEventListener('close',onClose,{once:true})
   playerBox.append(frame);const sources=make('div','','stage-sources')
   sources.append(official);video.append(playerBox,status,sources)
-  if(id==='rYEDA3JcQqw')sources.append(button('Usar audio oficial',()=>open(title,artist,'3XcxRQ4aKsc'),'stage-alternate'))
-  if(id==='3XcxRQ4aKsc')sources.append(button('Volver al videoclip',()=>open(title,artist,'rYEDA3JcQqw'),'stage-alternate'))
+  if(id===release?.video)sources.append(button('Usar audio oficial',()=>open(title,artist,release.audio),'stage-alternate'))
+  if(id===release?.audio)sources.append(button('Volver al videoclip',()=>open(title,artist,release.video),'stage-alternate'))
   deck.append(video,lyrics.box)
   dialog.classList.add('karaoke-stage')
   modal(title+' · '+artist,deck,back)
