@@ -1,9 +1,20 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brisa · Mi karaoke</title><link rel="stylesheet" href="style.css">
+<title>Brisa · Mi karaoke</title><link rel="stylesheet" href="style.css?v=brisa-movil">
 <body>
 <aside>
 <header><i id="logo"><b></b><b></b><b></b><b></b><b></b></i>Brisa <small>KARAOKE</small></header>
+<section id="canciones" class="favorites" aria-labelledby="favorites-title">
+<h2 id="favorites-title">Mis canciones</h2>
+<div class="favorites-grid">
+<a class="favorite-track" href="https://www.youtube.com/watch?v=5qZQEq_C3vc" target="_blank" rel="noopener noreferrer"><strong>Numb</strong><span>Linkin Park</span><b aria-hidden="true">▶</b></a>
+<a class="favorite-track" href="https://www.youtube.com/watch?v=3XcxRQ4aKsc" target="_blank" rel="noopener noreferrer"><strong>Rolling in the Deep</strong><span>Adele</span><b aria-hidden="true">▶</b></a>
+<a class="favorite-track" href="https://www.youtube.com/watch?v=6SLD1ZQZ_4Y" target="_blank" rel="noopener noreferrer"><strong>5% TINT</strong><span>Travis Scott</span><b aria-hidden="true">▶</b></a>
+<a class="favorite-track" href="https://www.youtube.com/watch?v=FAO8ZAUBx0c" target="_blank" rel="noopener noreferrer"><strong>WAKE UP</strong><span>Travis Scott</span><b aria-hidden="true">▶</b></a>
+<a class="favorite-track" href="https://www.youtube.com/watch?v=oBOmHWo14Xk" target="_blank" rel="noopener noreferrer"><strong>R.I.P. SCREW</strong><span>Travis Scott</span><b aria-hidden="true">▶</b></a>
+<a class="favorite-track" href="https://www.youtube.com/watch?v=pS5d77DQHOI" target="_blank" rel="noopener noreferrer"><strong>Tokyo Drift</strong><span>Teriyaki Boyz</span><b aria-hidden="true">▶</b></a>
+</div>
+</section>
 <button class="primary" id="discover">⌕　Buscar y cantar</button>
 <button id="add">＋　Importar audio</button>
 <h4>MI BIBLIOTECA <span id="count"></span></h4>
@@ -38,4 +49,4 @@
 <input hidden type="file" id="voiceFile" accept=".mp3,.wav,.m4a,.flac,.ogg,.opus,.webm,.aac">
 <input hidden type="file" id="textfile" accept=".lrc,.txt">
 <audio preload="metadata"></audio><audio id="vocal" preload="auto"></audio><div id="notice" role="status"></div>
-<script src="voz.js"></script><script src="app.js"></script></body></html>
+<script src="voz.js"></script><script src="app.js?v=brisa-movil"></script></body></html>

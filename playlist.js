@@ -1,11 +1,3 @@
-const songs = [
- ['Numb','Linkin Park','5qZQEq_C3vc'],
- ['Rolling in the Deep','Adele','3XcxRQ4aKsc'],
- ['5% TINT','Travis Scott','6SLD1ZQZ_4Y'],
- ['WAKE UP','Travis Scott','FAO8ZAUBx0c'],
- ['R.I.P. SCREW','Travis Scott','oBOmHWo14Xk'],
- ['Tokyo Drift (Fast & Furious)','Teriyaki Boyz','pS5d77DQHOI'],
-]
 let youtube
 function loadPlayer(){
  if(window.YT?.Player)return Promise.resolve(window.YT)
@@ -22,12 +14,12 @@ function loadPlayer(){
 const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 export function install({make,button,link,modal,dialog,audio,api,parse,readText}){
  let cleanup=()=>{}
+ const favorites=document.querySelector('#canciones')
  function list(){
-  cleanup()
-  modal('Mis canciones',make('p','Escoge una de tus seis canciones. Las versiones oficiales se reproducen desde YouTube.'),
-   ...songs.map(s=>button(s[0]+' · '+s[1],()=>open(s),'result')))
+  if(dialog.open)dialog.close()
+  favorites.scrollIntoView({block:'nearest'})
  }
- function open([title,artist,id]){
+ function open(title,artist,id){
   cleanup();audio.pause()
   const playerBox=make('div','','song-player'),frame=make('div','')
   playerBox.append(frame)
@@ -42,7 +34,9 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   function render(){
    const now=player?.getCurrentTime?.()
    if(!cues.length||!Number.isFinite(now))return
-   const i=cues.findLastIndex(c=>c[0]<=now)
+   let lo=0,hi=cues.length
+   while(lo<hi){const mid=(lo+hi)>>1;if(cues[mid][0]<=now)lo=mid+1;else hi=mid}
+   const i=lo-1
    if(i!==line){line=i;lyrics.textContent=cues[i]?.[1]||'♪'}
   }
   function apply(text){
@@ -79,6 +73,10 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
      onError:()=>{status.textContent='YouTube no permite reproducir aquí en esta sesión. Usa el enlace oficial.'}}})
   }).catch(e=>{if(active)status.textContent=e.message})
  }
- const menu=button('♫　Mis canciones',list)
- document.querySelector('#add').after(menu)
+ for(const track of favorites.querySelectorAll('a'))track.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return
+  event.preventDefault()
+  const title=track.querySelector('strong').textContent,artist=track.querySelector('span').textContent
+  open(title==='Tokyo Drift'?'Tokyo Drift (Fast & Furious)':title,artist,new URL(track.href).searchParams.get('v'))
+ })
 }

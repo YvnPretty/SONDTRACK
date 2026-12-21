@@ -23,3 +23,22 @@ dialog{background:#1c1b29;color:white;border:1px solid #423b52;border-radius:22p
 .song-player iframe{width:100%;height:100%;border:0}
 .song-lyrics{min-height:4.2em;padding:12px 0;font-size:clamp(1.05rem,3vw,1.5rem);line-height:1.35}
 .song-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+
+.favorites{display:block;min-width:0;padding:0;scroll-margin-block-start:12px}
+.favorites h2{font-size:1rem;line-height:1.15;margin:0 0 7px;color:#fff}
+.favorites-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.favorite-track{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:50px;padding:7px 22px 7px 8px;background:#222130;border:1px solid #393448;color:#fff;border-radius:9px;text-decoration:none;line-height:1.14}
+.favorite-track strong{font-size:.82rem;overflow-wrap:anywhere}
+.favorite-track span{font-size:.72rem;color:#d9cddf}
+.favorite-track b{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:.66rem;color:var(--pink)}
+.favorite-track:hover,.favorite-track:focus-visible{border-color:var(--pink);background:#30283b}
+body:fullscreen .favorites{display:none}
+@media(max-width:700px){
+ aside{height:auto;grid-auto-rows:max-content;gap:8px}
+ header{display:flex;grid-column:1/-1;min-height:26px;align-items:center}
+ .favorites{grid-column:1/-1;order:-1}
+ header{order:-2}
+ nav{max-height:160px;min-height:44px}
+}
+
+.favorites[hidden]{display:none}
