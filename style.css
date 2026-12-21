@@ -112,3 +112,8 @@ body:fullscreen .favorites{display:none}
  .stage-offsets button{min-width:40px}
 }
 .track-play::before{content:"";width:0;height:0;border-block:4px solid transparent;border-inline-start:7px solid currentColor;margin-inline-start:2px}
+.video-results{display:grid;gap:5px;max-height:42vh;overflow:auto}
+.video-results:empty{display:none}
+#body .video-results .result{white-space:normal;min-height:44px;background:#292333;border:1px solid #3f3348}
+#body form{flex-wrap:wrap}
+#body form input[type=search]{flex:1 1 175px}

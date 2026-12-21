@@ -10,6 +10,8 @@ Karaoke gratuito para Windows con interfaz en español, letras sincronizadas y c
 
 En **Mis canciones** puedes abrir seis versiones oficiales de YouTube y buscar una letra sincronizada compatible en LRCLIB o importar un LRC. Tus archivos anteriores de Windows no se copian automáticamente al navegador.
 
+En **Buscar video** puedes abrir tus favoritas o pegar un enlace de YouTube para llevarlo al mismo karaoke. La búsqueda directa del catálogo de YouTube se activa con una clave de YouTube Data API v3 restringida a este sitio; la aplicación solo la conserva mientras la página permanezca abierta. Sin clave, puedes buscar en YouTube y pegar el enlace del video. Los videos deben permitir reproducción integrada.
+
 La edición web abre la demo, reproduce tus archivos, sincroniza la letra y mezcla una pista vocal que tú importes. La biblioteca se guarda en el navegador. Las búsquedas en línea dependen de los catálogos externos. La generación de la guía hablada con voz del sistema requiere la edición de Windows.
 
 ## Cómo abrirlo en Windows

@@ -3,6 +3,7 @@ const releases=[
  {video:'rYEDA3JcQqw',audio:'3XcxRQ4aKsc',lyric:1213},
  {video:'kXYiU_JCYtU',audio:'5qZQEq_C3vc',lyric:14348},
 ]
+import {mountSearch} from './video-search.js?v=buscar-video'
 let youtube
 function loadPlayer(){
  if(window.YT?.Player)return Promise.resolve(window.YT)
@@ -16,7 +17,7 @@ function loadPlayer(){
   document.head.append(script)
  })
 }
-export function install({make,button,link,modal,dialog,audio,api,parse,readText}){
+export function install({make,button,link,modal,dialog,audio,api,parse,readText,original}){
  const favorites=document.querySelector('#canciones')
  let cleanup=()=>{}
  function open(title,artist,id){
@@ -50,7 +51,7 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   if(id===release?.audio)sources.append(button('Volver al videoclip',()=>open(title,artist,release.video),'stage-alternate'))
   deck.append(video,lyrics.box)
   dialog.classList.add('karaoke-stage')
-  modal(title+' · '+artist,deck,back)
+  modal(artist?title+' · '+artist:title,deck,back)
   loadPlayer().then(YT=>{
    if(!active||!frame.isConnected)return
    player=new YT.Player(frame,{
@@ -73,4 +74,5 @@ export function install({make,button,link,modal,dialog,audio,api,parse,readText}
   const title=track.querySelector('strong').textContent,artist=track.querySelector('span').textContent
   open(title==='Tokyo Drift'?'Tokyo Drift (Fast & Furious)':title,artist,new URL(track.href).searchParams.get('v'))
  })
+ mountSearch({make,button,link,modal,dialog,open,original,favorites})
 }
