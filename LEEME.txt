@@ -1,0 +1,112 @@
+BRISA KARAOKE  |  Windows  |  Guía rápida
+
+ABRIR
+Haz doble clic en «Abrir Karaoke.cmd». La consola se cierra automáticamente.
+El reproductor se abre en Edge. El servidor local se detiene después de cinco
+minutos sin recibir señales de la ventana. Si se interrumpe la conexión,
+cierra la ventana y vuelve a abrir «Abrir Karaoke.cmd».
+Para iniciar a mano, abre una terminal en esta carpeta y ejecuta python -B karaoke.py
+Se usó Python 3.13 con la biblioteca estándar. No necesitas instalar paquetes.
+
+BUSCAR Y CANTAR EN LÍNEA
+Pulsa «Buscar y cantar», escribe un título o artista y pulsa Buscar.
+Selecciona una fila ▶ AUDIUS para reproducirla. Las filas ▶ LOCAL son tus copias.
+Si hay varios resultados, revisa el artista, la duración y el nombre de la versión.
+El filtro de perfiles verificados excluye también versiones alternativas detectadas
+por palabras del título. No identifica al cantante ni certifica el audio original.
+Audius admite audio público sin clave. Puede faltar el original, y una pista
+puede ser instrumental aunque su título no lo indique. No hay catálogo universal.
+Las flechas anterior y siguiente recorren los resultados de la búsqueda en línea.
+Brisa consulta LRCLIB automáticamente al reproducir una canción de Audius.
+Compara título, artista y duración. Para ciertas versiones ralentizadas con el
+artista acreditado, adapta proporcionalmente los tiempos y muestra un aviso.
+Los tiempos estimados pueden desfasarse si la edición cambió. Usa − o +.
+Si falla la coincidencia puedes elegir otra letra en «Letra». El audio de Audius
+no se guarda en la biblioteca. Las letras automáticas duran solo la sesión.
+La opción de consultar LRCLIB para archivos locales es voluntaria y se desactiva
+al cerrar la ventana. Envía título y artista de las pistas sin letra al reproducir.
+La búsqueda en línea envía la consulta a Audius y el título y artista a LRCLIB
+al reproducir. Cada servicio recibe la IP. Consulta las condiciones en
+https://audius.co/documents/ApiTerms.pdf y https://audius.co/documents/PrivacyPolicy.pdf
+
+ESCUCHAR VOZ Y MÚSICA
+Al abrir Brisa se selecciona la canción añadida o editada más recientemente.
+La guía hablada usa una voz en inglés de Windows para practicar pronunciación.
+Para crearla, elige una instrumental local con una letra LRC guardada,
+abre «Añadir voz» y pulsa «Crear guía hablada en inglés». Espera a que termine.
+Se añade una copia WAV con voz hablada y música. Se conserva el original.
+Las frases muy rápidas pueden recortarse. El máximo son 15 minutos por pista.
+Para regular la voz por separado abre una pista con el distintivo «Mezclador».
+Pulsa ▶ para oír la canción desde el inicio o «Ir a la voz» para ir a la primera
+frase del LRC.
+«Con voz» alterna entre voz e instrumental. La barra de al lado regula la voz
+sin cambiar el volumen general. El botón Vol. silencia ambas partes.
+
+Para una canción ya cantada importa directamente la grabación completa.
+Si tienes la instrumental y la voz por separado, importa la instrumental,
+selecciónala y pulsa «Añadir voz». Elige la voz aislada, por ejemplo vocals.opus.
+Ambos archivos deben tener el mismo inicio y tempo. Se guarda una copia local.
+Para sustituir la voz, pulsa «Voz» y después «Desvincular voz».
+Un LRC o TXT no contiene sonido. Una instrumental sin grabación vocal seguirá
+sonando sola. La demo City Lights es instrumental.
+
+DEMO
+Selecciona City Lights. Es una maqueta instrumental original de 44 segundos.
+La primera frase en inglés empieza en el segundo 4. El botón central pausa o
+reanuda. El cuadrado detiene y vuelve al inicio. Usa las barras para cambiar la
+posición y el volumen. Pulsa Vol. para silenciar solo el reproductor.
+Espacio reproduce o pausa, las flechas izquierda y derecha saltan 5 segundos y
+F activa la pantalla completa. Esc la cierra. Sal de los campos antes de usar atajos.
+
+AÑADIR AUDIO Y LETRA
+1. Pulsa «Importar audio». Prueba MP3 o WAV PCM. También se admiten M4A, FLAC,
+   OGG, AAC y WebM si tu navegador admite el códec. Máximo 512 MB por pista.
+2. Usa el nombre «Artista - Título.mp3» para separar artista y canción.
+   Con Ctrl selecciona también «Artista - Título.lrc» o «Artista - Título.txt».
+   Debes seleccionar ambos archivos, no basta con tenerlos en la misma carpeta.
+   Si eliges los dos textos se da prioridad al LRC. Puedes importar varias pistas.
+3. Para añadir la letra después, elige la pista y pulsa «Letra». Abre un archivo
+   de hasta 400 KB, pega texto o busca en LRCLIB. Revisa y pulsa «Guardar letra».
+   Guardar sustituye el texto anterior. La demo es de solo lectura.
+4. El formato recomendado es UTF-8. Ejemplo LRC con minutos, segundos y centésimas:
+   [00:04.00]City lights, carry me home
+   [00:08.00]One more mile, one more song
+   Cada marca resalta una línea. Los botones − y + adelantan o retrasan la letra
+   en pasos de 0,2 s hasta cambiar de pista. El TXT sin marcas se desplaza a mano.
+5. Filtra tu biblioteca por título o artista. Pulsa una fila para escucharla.
+   «Quitar pista» elimina la copia y su letra después de confirmar.
+
+BIBLIOTECA Y PRIVACIDAD
+Las copias de audio y letras están en %LOCALAPPDATA%\BrisaKaraoke.
+Pega esa ruta en el Explorador para hacer una copia de seguridad con la app cerrada.
+La biblioteca se guarda fuera de la carpeta del proyecto. No muevas los archivos
+del programa por separado. El servidor local escucha en 127.0.0.1 en un puerto
+temporal. Mantén privado el enlace de la consola. Usa una sola instancia.
+Importar, cantar y filtrar la biblioteca funcionan sin conexión. Las búsquedas
+externas envían el texto de consulta al servicio elegido, que recibe además la
+IP y el identificador del cliente. Revisa el texto sugerido antes de buscar.
+Brisa no sube grabaciones a servicios externos ni usa micrófono.
+
+FUENTES Y LÍMITES
+No se ha verificado un catálogo completo gratuito, autorizado y sin credenciales
+que combine grabaciones, instrumentales y letras sincronizadas. No se eliminan
+voces ni se traducen letras. Para cantar sin voz principal importa una pista
+instrumental que puedas utilizar. Comprueba la versión y duración de la letra.
+
+• MusicBrainz permite buscar fichas musicales sin clave para uso no comercial.
+  La app muestra hasta 20 resultados. Si el servicio falla, espera o usa el enlace
+  a la web. No proporciona audio en esta aplicación.
+  https://musicbrainz.org/doc/MusicBrainz_API
+• LRCLIB ofrece consultas anónimas con límites de uso. Puede faltar la canción,
+  la sincronización o la letra en inglés. El acceso técnico no acredita permiso
+  para cada texto. Selecciona únicamente letras que tengas derecho a utilizar.
+  https://lrclib.net/docs
+• Wikimedia Commons ofrece grabaciones descargables. Revisa la licencia y los
+  créditos de cada ficha. Descarga manualmente un formato compatible e impórtalo.
+  https://commons.wikimedia.org/wiki/Special:MediaSearch?type=audio
+  https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia
+• Wikisource en inglés incluye canciones históricas. Comprueba las condiciones
+  de la edición antes de copiar el texto. Normalmente hay que añadir los tiempos.
+  https://en.wikisource.org/wiki/Category:Songs
+
+No hay cuenta, suscripción, publicidad ni integración con YouTube.

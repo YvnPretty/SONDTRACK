@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa · Mi karaoke</title><link rel="stylesheet" href="style.css">
+<body>
+<aside>
+<header><i id="logo"><b></b><b></b><b></b><b></b><b></b></i>Brisa <small>KARAOKE</small></header>
+<button class="primary" id="discover">⌕　Buscar y cantar</button>
+<button id="add">＋　Importar audio</button>
+<h4>MI BIBLIOTECA <span id="count"></span></h4>
+<input type="search" id="filter" placeholder="Buscar título o artista…" aria-label="Buscar en biblioteca">
+<nav></nav>
+<p id="offline" role="alert" hidden>Brisa perdió la conexión local. Cierra esta ventana y vuelve a abrir «Abrir Karaoke.cmd».</p>
+<button id="help">ⓘ　Guía rápida</button>
+</aside>
+<main>
+<section><div><h2 id="title"></h2><span id="artist"></span><a id="source" target="_blank" rel="noreferrer" hidden>Escuchar en Audius ↗</a></div>
+<button id="voiceMenu">Añadir voz</button><button id="words">Letra　▾</button><button id="full" title="Pantalla completa (F)">⛶</button></section>
+<article>
+<canvas></canvas>
+<div id="tag"></div>
+<div id="lines"></div>
+<div id="timing"><button id="minus" title="Adelantar letra">−</button><span id="shift"></span><button id="plus" title="Retrasar letra">＋</button></div>
+</article>
+<footer>
+<section id="mixer" hidden>
+<button id="vToggle">Con voz</button><input type="range" min="0" max="125" value="100" id="level" aria-label="Volumen de la voz"><span id="vPct">100%</span>
+<button id="jump">Ir a la voz</button>
+</section>
+<section><span id="now">0:00</span><input type="range" id="seek" min="0" max="1" value="0" step=".01" aria-label="Posición"><span id="end">0:00</span></section>
+<section id="deck">
+<div><button id="remove">Quitar pista</button></div>
+<div class="buttons"><button id="prev" title="Anterior">|◀</button><button id="play" title="Reproducir o pausar (espacio)">▶</button><button id="next" title="Siguiente">▶|</button><button id="stop" title="Detener">■</button></div>
+<div class="volume"><button id="mute" title="Silenciar">Vol.</button><input type="range" id="vol" aria-label="Volumen" value="65"><span id="percent">65%</span></div>
+</section></footer>
+</main>
+<dialog><section><h2 id="heading"></h2><button id="close" aria-label="Cerrar">✕</button></section><div id="body"></div></dialog>
+<input hidden type="file" multiple id="files" accept=".mp3,.wav,.m4a,.flac,.ogg,.opus,.webm,.aac,.lrc,.txt">
+<input hidden type="file" id="voiceFile" accept=".mp3,.wav,.m4a,.flac,.ogg,.opus,.webm,.aac">
+<input hidden type="file" id="textfile" accept=".lrc,.txt">
+<audio preload="metadata"></audio><audio id="vocal" preload="auto"></audio><div id="notice" role="status"></div>
+<script src="voz.js"></script><script src="app.js"></script></body></html>
