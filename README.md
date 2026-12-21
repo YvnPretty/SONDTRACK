@@ -8,6 +8,8 @@ Karaoke gratuito para Windows con interfaz en español, letras sincronizadas y c
 
 **[Abrir Brisa en GitHub Pages](https://yvnpretty.github.io/SONDTRACK/)**
 
+En **Mis canciones** puedes abrir seis versiones oficiales de YouTube y buscar una letra sincronizada compatible en LRCLIB o importar un LRC. Tus archivos anteriores de Windows no se copian automáticamente al navegador.
+
 La edición web abre la demo, reproduce tus archivos, sincroniza la letra y mezcla una pista vocal que tú importes. La biblioteca se guarda en el navegador. Las búsquedas en línea dependen de los catálogos externos. La generación de la guía hablada con voz del sistema requiere la edición de Windows.
 
 ## Cómo abrirlo en Windows

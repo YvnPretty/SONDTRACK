@@ -394,4 +394,6 @@ async function init(){
  }
  if(query){discover(query);$('form').requestSubmit()}
 }
+if(webMode)import('./playlist.js').then(({install})=>install({make,button,link,modal,dialog,audio,api,parse,readText}))
+ .catch(()=>notify('Mis canciones no se pudo cargar.'))
 init().catch(err=>notify(err.message||'No se pudo iniciar Brisa.'))

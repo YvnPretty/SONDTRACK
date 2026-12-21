@@ -18,3 +18,8 @@ dialog{background:#1c1b29;color:white;border:1px solid #423b52;border-radius:22p
 #body .result div{white-space:normal;font-size:15px}#body .result small{font-size:10px;letter-spacing:.6px;white-space:nowrap;color:var(--pink)}#body form{position:sticky;top:0;z-index:1;background:#1c1b29;padding-block:5px}#body label,#body p,#source{font-size:13px}#body label input{accent-color:var(--pink)}
 
 #body .result span{white-space:normal;line-height:1.4}#artist{white-space:normal;font-size:13px}
+
+.song-player{width:100%;min-height:200px;aspect-ratio:16/9;margin:0 0 10px;background:#160d20}
+.song-player iframe{width:100%;height:100%;border:0}
+.song-lyrics{min-height:4.2em;padding:12px 0;font-size:clamp(1.05rem,3vw,1.5rem);line-height:1.35}
+.song-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
